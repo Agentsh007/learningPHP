@@ -24,6 +24,7 @@
         </style>
     </head>
     <body>
+        <?php $transactions ?>
         <table>
             <thead>
                 <tr>
@@ -34,20 +35,38 @@
                 </tr>
             </thead>
             <tbody>
-                <!-- YOUR CODE -->
-            </tbody>
+                <?php foreach($transactions as $transaction): ?>
+                    <tr>
+                        <td><?= $transaction['date'] ?></td>
+                        <td><?= $transaction['check'] ?></td>
+                        <td><?= $transaction['description'] ?></td>
+                        <td><?php if($transaction['amount'] > 0): ?>
+                            <span style="color: green;">
+
+                                <?= numberFormat($transaction['amount']) ?>
+                            </span>
+                        <?php else: ?>
+                            <span style="color: red;">
+
+                                <?= numberFormat($transaction['amount']) ?>
+                            </span>
+                        <?php endif ?>
+                        </td>
+                    </tr>
+                        <?php endforeach ?>
+                    </tbody>
             <tfoot>
                 <tr>
                     <th colspan="3">Total Income:</th>
-                    <td><!-- YOUR CODE --></td>
+                    <td><?= $totals['totalIncome'] ?></td>
                 </tr>
                 <tr>
                     <th colspan="3">Total Expense:</th>
-                    <td><!-- YOUR CODE --></td>
+                    <td><?= $totals['totalExpense'] ?></td>
                 </tr>
                 <tr>
                     <th colspan="3">Net Total:</th>
-                    <td><!-- YOUR CODE --></td>
+                    <td><?= $totals['netTotal'] ?></td>
                 </tr>
             </tfoot>
         </table>
